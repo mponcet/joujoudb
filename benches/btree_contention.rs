@@ -1,6 +1,7 @@
+use std::hint::black_box;
+
 use criterion::{Criterion, criterion_group, criterion_main};
 use joujoudb::cache::PageCache;
-use std::hint::black_box;
 
 fn btree_contention_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("btree mixed contention benchmark - slow path");
@@ -39,13 +40,12 @@ fn btree_contention_benchmark(c: &mut Criterion) {
 }
 
 extern crate joujoudb;
-use joujoudb::indexes::BTree;
-use joujoudb::pages::{HeapPageSlotId, Key, PageId, RecordId};
-use joujoudb::storage::FileStorage;
-
 use std::sync::Arc;
 use std::thread;
 
+use joujoudb::indexes::BTree;
+use joujoudb::pages::{HeapPageSlotId, Key, PageId, RecordId};
+use joujoudb::storage::FileStorage;
 use tempfile::NamedTempFile;
 
 fn btree_mixed_benchmark_call<const FAST_PATH: bool>(num_read_threads: usize) {

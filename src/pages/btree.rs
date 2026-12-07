@@ -1,11 +1,9 @@
-use crate::pages::{PAGE_INVALID, PAGE_SIZE, Page, PageId, RecordId};
-
 use thiserror::Error;
-use zerocopy::{
-    little_endian::{U16, U32},
-    *,
-};
+use zerocopy::little_endian::{U16, U32};
+use zerocopy::*;
 use zerocopy_derive::*;
+
+use crate::pages::{PAGE_INVALID, PAGE_SIZE, Page, PageId, RecordId};
 
 const BTREE_BRANCHING_FACTOR: usize = 341;
 const BTREE_NUM_KEYS: usize = BTREE_BRANCHING_FACTOR - 1;
@@ -356,11 +354,10 @@ impl From<&mut Page> for &mut BTreeLeafPage {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
-    use crate::pages::HeapPageSlotId;
-
     use zerocopy::little_endian::U16;
+
+    use super::*;
+    use crate::pages::HeapPageSlotId;
 
     fn make_record() -> RecordId {
         RecordId {

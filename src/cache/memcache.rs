@@ -1,10 +1,3 @@
-use crate::cache::{EvictionPolicy, lru::LRU};
-use crate::config::CONFIG;
-use crate::pages::{BTreeInnerPage, BTreeLeafPage, BTreeSuperBlock, PAGE_INVALID, PAGE_SIZE};
-use crate::pages::{HeapPage, Page, PageId, PageMetadata};
-use crate::storage::StorageId;
-
-use parking_lot::{Mutex, RwLock, RwLockReadGuard, RwLockWriteGuard};
 use std::cell::UnsafeCell;
 use std::collections::{HashMap, VecDeque};
 use std::mem::ManuallyDrop;
@@ -13,7 +6,17 @@ use std::slice;
 use std::sync::atomic::{Ordering, fence};
 
 use memmap2::MmapMut;
+use parking_lot::{Mutex, RwLock, RwLockReadGuard, RwLockWriteGuard};
 use thiserror::Error;
+
+use crate::cache::EvictionPolicy;
+use crate::cache::lru::LRU;
+use crate::config::CONFIG;
+use crate::pages::{
+    BTreeInnerPage, BTreeLeafPage, BTreeSuperBlock, HeapPage, PAGE_INVALID, PAGE_SIZE, Page,
+    PageId, PageMetadata,
+};
+use crate::storage::StorageId;
 
 // SAFETY:
 // 1. Pages are stored in a memory-mapped region and accessed through raw pointers.
@@ -440,9 +443,9 @@ impl MemCache {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     use std::sync::Arc;
+
+    use super::*;
 
     #[test]
     fn high_contention_scenario() {

@@ -1,10 +1,10 @@
+use thiserror::Error;
+
 use crate::cache::{FilePageCache, PageCacheError, PageRef, PageRefMut};
-use crate::pages::btree_get_page_type;
 use crate::pages::{
     BTreePageError, BTreePageType, Key, PAGE_INVALID, PAGE_RESERVED, PageId, RecordId,
+    btree_get_page_type,
 };
-
-use thiserror::Error;
 
 /// A B+ tree implementation for indexing and storing key-value pairs.
 ///
@@ -355,15 +355,15 @@ impl<'btree> Iterator for BTreeRangeIterator<'btree> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use std::collections::VecDeque;
+    use std::sync::Arc;
 
+    use tempfile::NamedTempFile;
+
+    use super::*;
     use crate::cache::PageCache;
     use crate::pages::HeapPageSlotId;
     use crate::storage::FileStorage;
-
-    use std::{collections::VecDeque, sync::Arc};
-
-    use tempfile::NamedTempFile;
 
     const NR_KEYS: usize = 1000;
 

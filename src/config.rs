@@ -1,6 +1,7 @@
-use crate::cache::DEFAULT_PAGE_CACHE_SIZE;
+use std::sync::LazyLock;
+use std::time::Duration;
 
-use std::{sync::LazyLock, time::Duration};
+use crate::cache::DEFAULT_PAGE_CACHE_SIZE;
 
 #[allow(non_snake_case)]
 pub struct Config {

@@ -1,9 +1,9 @@
-use crate::storage::StorageId;
-
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use zerocopy::little_endian::U32;
 use zerocopy_derive::*;
+
+use crate::storage::StorageId;
 
 pub const PAGE_SIZE: usize = 4096;
 pub const PAGE_INVALID: PageId = PageId(U32::new(0));

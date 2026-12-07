@@ -1,10 +1,10 @@
-use crate::sql::parser::ast;
-use crate::sql::parser::lexer::{Keyword, Lexer, Token, TokenKind};
-
 use std::iter::Peekable;
 
 use miette::{Diagnostic, Result, SourceSpan, miette};
 use thiserror::Error;
+
+use crate::sql::parser::ast;
+use crate::sql::parser::lexer::{Keyword, Lexer, Token, TokenKind};
 
 // A SQL recursive descent parser.
 //
@@ -346,9 +346,10 @@ impl<'source> Parser<'source> {
 }
 #[cfg(test)]
 mod tests {
-    use super::*;
     use std::fs::File;
     use std::io::{BufRead, BufReader};
+
+    use super::*;
 
     fn test(unit: &str, filter: &str) {
         eprintln!("testing {unit}");

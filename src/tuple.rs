@@ -1,13 +1,12 @@
+use thiserror::Error;
+use zerocopy::byteorder::little_endian::{U16, U64};
+use zerocopy::*;
+use zerocopy_derive::*;
+
+use crate::pages::HeapPage;
+use crate::serialize::Serialize;
 use crate::sql::schema::Schema;
 use crate::sql::types::Value;
-use crate::{pages::HeapPage, serialize::Serialize};
-
-use thiserror::Error;
-use zerocopy::{
-    byteorder::little_endian::{U16, U64},
-    *,
-};
-use zerocopy_derive::*;
 
 #[derive(Clone, Copy, Debug, Default, FromBytes, IntoBytes, KnownLayout, Immutable, Unaligned)]
 #[repr(C)]
@@ -188,10 +187,9 @@ impl Serialize for Tuple {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     use crate::sql::schema::{Column, ConstraintsBuilder, DataType};
     use crate::sql::types::Value;
-
-    use super::*;
 
     #[test]
     fn read_after_write() {

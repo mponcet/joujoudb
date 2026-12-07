@@ -1,3 +1,8 @@
+use std::path::Path;
+use std::sync::LazyLock;
+
+use thiserror::Error;
+
 use crate::cache::GLOBAL_PAGE_CACHE;
 use crate::config::CONFIG;
 use crate::sql::schema::{Column, ConstraintsBuilder, DataType, Schema};
@@ -5,11 +10,6 @@ use crate::sql::types::Value;
 use crate::storage::{DatabaseName, DatabaseRootDirectory, FileStorage, TableName};
 use crate::table::Table;
 use crate::tuple::Tuple;
-
-use std::path::Path;
-use std::sync::LazyLock;
-
-use thiserror::Error;
 
 struct Catalog {
     db_root: DatabaseRootDirectory,

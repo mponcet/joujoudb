@@ -1,5 +1,3 @@
-use super::peekable_ext::PeekableExt;
-
 use std::borrow::Cow;
 use std::fmt::Display;
 use std::iter::Peekable;
@@ -7,6 +5,8 @@ use std::str::Chars;
 
 use miette::{ByteOffset, Diagnostic, Result, SourceSpan};
 use thiserror::Error;
+
+use super::peekable_ext::PeekableExt;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TokenKind {

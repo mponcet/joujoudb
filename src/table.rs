@@ -1,9 +1,9 @@
+use thiserror::Error;
+
 use crate::cache::{FilePageCache, PageCacheError};
 use crate::pages::{HeapPageError, HeapPageSlotId, PAGE_RESERVED, PageId, RecordId};
 use crate::sql::schema::Schema;
 use crate::tuple::{Tuple, TupleError};
-
-use thiserror::Error;
 
 pub struct Table {
     pub name: String,

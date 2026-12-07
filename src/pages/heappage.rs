@@ -1,10 +1,11 @@
+use thiserror::Error;
+use zerocopy::little_endian::U16;
+use zerocopy::*;
+use zerocopy_derive::*;
+
 use crate::pages::{PAGE_SIZE, Page, PageId};
 use crate::serialize::Serialize;
 use crate::tuple::{Tuple, TupleRef};
-
-use thiserror::Error;
-use zerocopy::{little_endian::U16, *};
-use zerocopy_derive::*;
 
 /// The identifier for a slot in a heap page.
 #[derive(
@@ -279,10 +280,9 @@ impl<'a> From<&'a mut Page> for &'a mut HeapPage {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     use crate::sql::schema::{Column, ConstraintsBuilder, DataType, Schema};
     use crate::sql::types::Value;
-
-    use super::*;
 
     fn test_schema() -> Schema {
         Schema::try_new(vec![

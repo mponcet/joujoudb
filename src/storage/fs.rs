@@ -259,9 +259,9 @@ impl DatabaseRootDirectory {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     use tempfile::TempDir;
+
+    use super::*;
 
     #[test]
     fn create_open_delete_database() {

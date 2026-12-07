@@ -3,14 +3,14 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, LazyLock};
 use std::thread::JoinHandle;
 
+use parking_lot::{Mutex, RwLock};
+use thiserror::Error;
+
+use super::memcache::{MemCacheError, PageRef, PageRefMut};
 use crate::cache::memcache::MemCache;
 use crate::config::CONFIG;
 use crate::pages::{PageId, PageMetadata};
 use crate::storage::{FileStorage, StorageError, StorageId};
-
-use super::memcache::{MemCacheError, PageRef, PageRefMut};
-use parking_lot::{Mutex, RwLock};
-use thiserror::Error;
 
 pub static GLOBAL_PAGE_CACHE: LazyLock<PageCache> =
     LazyLock::new(|| PageCache::try_new().expect("Could not initialize global page cache"));
@@ -290,13 +290,12 @@ impl FilePageCache {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use tempfile::NamedTempFile;
 
+    use super::*;
     use crate::cache::DEFAULT_PAGE_CACHE_SIZE;
     use crate::pages::PAGE_RESERVED;
     use crate::storage::FileStorage;
-
-    use tempfile::NamedTempFile;
 
     #[test]
     fn evict_page_lru() {

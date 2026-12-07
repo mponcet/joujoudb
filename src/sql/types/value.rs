@@ -1,9 +1,7 @@
 use std::cmp::Ordering;
 
-use zerocopy::{
-    byteorder::little_endian::{F64, I64, U16},
-    *,
-};
+use zerocopy::byteorder::little_endian::{F64, I64, U16};
+use zerocopy::*;
 use zerocopy_derive::*;
 
 use crate::serialize::Serialize;
